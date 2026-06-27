@@ -33,6 +33,12 @@ yarn-error.*
 # local env files
 .env*.local
 
+# iOS signing credentials (NEVER commit — contains cert + password)
+credentials.json
+ios-credentials/
+*.cer
+*.csr
+
 # typescript
 *.tsbuildinfo
 
