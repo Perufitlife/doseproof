@@ -95,6 +95,11 @@ export default function Onboarding({ onDone }: { onDone: () => void }) {
               taken — so you see <Text style={{ color: colors.accent, fontWeight: '700' }}>real proof</Text>,
               with the time it happened.
             </Muted>
+            <Muted style={{ marginTop: 12 }}>
+              Caring from afar? Send a clean{' '}
+              <Text style={{ color: colors.accent, fontWeight: '700' }}>daily proof report</Text> to family
+              in one tap — who took what, when, with photos.
+            </Muted>
             <Muted style={{ marginTop: 12, color: colors.textFaint, fontSize: 12 }}>
               For personal organization only — not medical advice. Your data stays on this device.
             </Muted>

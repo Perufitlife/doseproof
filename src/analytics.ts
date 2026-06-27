@@ -52,6 +52,7 @@ export const Analytics = {
   medAdded: (isFirst: boolean) => track('med_added', { is_first: isFirst }),
   doseTaken: (withProof: boolean) => track('dose_taken', { with_proof: withProof }),
   proofCaptured: () => track('proof_captured'),
+  proofShared: (taken: number, total: number) => track('proof_shared', { taken, total }),
   doseMissed: () => track('dose_missed'),
   reminderEnabled: () => track('reminder_enabled'),
   pdfExported: () => track('pdf_exported'),

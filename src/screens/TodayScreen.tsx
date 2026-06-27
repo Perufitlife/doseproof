@@ -7,6 +7,7 @@ import { DoseView } from '../types';
 import { ensureDosesForDate, getDosesForDate, markDose, todayKey, adherence, Adherence } from '../db';
 import { getRecipientName, getAngle, Angle } from '../care';
 import { captureProof } from '../proof';
+import { shareDailyProof } from '../share';
 import { formatHHMM } from '../notifications';
 import { Analytics } from '../analytics';
 
@@ -59,6 +60,11 @@ export default function TodayScreen() {
   const handleSkip = async (dose: DoseView) => {
     await markDose(dose.id, 'skipped');
     await load();
+  };
+
+  const handleShare = async () => {
+    const ok = await shareDailyProof(doses, who, todayKey(), adh);
+    if (ok) Analytics.proofShared(takenToday, total);
   };
 
   return (
@@ -121,6 +127,15 @@ export default function TodayScreen() {
           </Card>
         );
       })}
+
+      {total > 0 && (
+        <Btn
+          title="📤 Send proof to family"
+          kind="secondary"
+          onPress={handleShare}
+          style={{ marginTop: spacing.sm }}
+        />
+      )}
 
       {adh && adh.total > 0 && (
         <Muted style={{ textAlign: 'center', marginTop: spacing.sm }}>
