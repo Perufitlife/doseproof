@@ -26,6 +26,7 @@
   "submit": {
     "production": {
       "ios": {
+        "ascAppId": "6785130715",
         "ascApiKeyPath": "C:/Users/renzo/Backups/env/AuthKey_5YM3H7CSY7.p8",
         "ascApiKeyId": "5YM3H7CSY7",
         "ascApiKeyIssuerId": "c57a090e-79c6-4b25-88db-6ce524f99480"

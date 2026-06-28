@@ -2,9 +2,9 @@
 // where the native module isn't present. Real billing works in dev/TestFlight/App Store builds.
 import { Platform } from 'react-native';
 
-// TODO(before TestFlight): create the DoseProof RevenueCat project and paste its public iOS key.
+// DoseProof RevenueCat project (proj22296cee). Public iOS SDK key — safe to ship in the app.
 // Empty key => treated as unavailable, so Expo Go / dev falls back to the local premium flag.
-export const IOS_API_KEY = '';
+export const IOS_API_KEY = 'appl_PirxNpRXgNukdphZhTqgFHKbsQj';
 export const ENTITLEMENT = 'premium';
 
 let Purchases: any = null;
