@@ -45,6 +45,10 @@ export default function SettingsScreen() {
   };
 
   const exportPdf = async () => {
+    if (!premium) {
+      showPaywall('pdf');
+      return;
+    }
     const meds = await getMeds();
     if (meds.length === 0) {
       Alert.alert('Nothing to export', 'Add medications first.');
@@ -77,7 +81,7 @@ export default function SettingsScreen() {
       </Card>
 
       <Card>
-        <Btn title="📄 Export medication list (PDF)" kind="secondary" onPress={exportPdf} />
+        <Btn title={premium ? '📄 Export medication list (PDF)' : '📄 Export medication PDF — Pro'} kind="secondary" onPress={exportPdf} />
       </Card>
 
       <Card>
